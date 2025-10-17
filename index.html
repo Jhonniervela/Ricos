@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rico’s · Galería</title>
+  <meta name="description" content="Galería gastronómica profesional con diseño limpio, responsive y lightbox." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0c; /* profundo para resaltar fotos */
+      --card:#121214;
+      --muted:#a2a2aa;
+      --text:#e9eaee;
+      --brand:#ef4444; /* rojo gourmet */
+      --brand-2:#f59e0b; /* acento dorado */
+      --radius:18px;
+      --shadow:0 10px 30px rgb(0 0 0 / 35%);
+      --ring:0 0 0 2px rgb(239 68 68 / 30%);
+      --container:min(1120px, 92vw);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:radial-gradient(1200px 800px at 50% -20%, #17171a 0%, var(--bg) 55%);} 
+
+    /* Header */
+    .topbar{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.4) blur(8px); background:linear-gradient( to bottom, rgb(16 16 20 / 90%), rgb(16 16 20 / 60%)); border-bottom:1px solid rgb(255 255 255 / 6%);} 
+    .nav{display:flex; align-items:center; gap:18px; width:var(--container); margin:0 auto; padding:14px 8px;} 
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text);} 
+    .brand-logo{width:34px; height:34px; border-radius:10px; background:conic-gradient(from 140deg, var(--brand), var(--brand-2)); box-shadow:0 8px 18px rgb(239 68 68 / 35%);} 
+    .brand-name{font-family:"Playfair Display", serif; font-weight:700; letter-spacing:.3px; font-size:1.15rem}
+    .spacer{flex:1}
+    .menu{display:flex; gap:18px; align-items:center}
+    .menu a{color:var(--muted); text-decoration:none; font-weight:500; font-size:.98rem}
+    .menu a:hover{color:var(--text)}
+    .cta{padding:10px 14px; border-radius:999px; background:linear-gradient( to right, var(--brand), var(--brand-2)); color:#fff; text-decoration:none; font-weight:600; box-shadow:0 8px 20px rgb(239 68 68 / 40%)}
+
+    /* Hero */
+    .hero{width:var(--container); margin:36px auto 12px; padding:12px 8px; display:grid; gap:10px; align-items:center; grid-template-columns: 1.15fr .85fr}
+    .hero-title{font-family:"Playfair Display", serif; font-size:clamp(28px, 3.4vw, 40px); line-height:1.1; margin:0 0 6px}
+    .hero-sub{color:var(--muted); margin:0}
+    .hero-badge{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgb(255 255 255 / 6%); border:1px solid rgb(255 255 255 / 10%); color:#fff; font-weight:600; font-size:.9rem}
+    .hero-img{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+    .hero-img img{display:block; width:100%; height:100%; object-fit:cover}
+
+    /* Gallery */
+    .section{width:var(--container); margin:8px auto 64px; padding:0 8px}
+    .section h2{font-size:1.15rem; color:var(--muted); font-weight:600; margin:0 0 14px; letter-spacing:.4px}
+
+    .grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:14px}
+    .card{grid-column:span 4; background:var(--card); border-radius:var(--radius); overflow:hidden; position:relative; box-shadow:var(--shadow); outline:1px solid rgb(255 255 255 / 6%);} 
+    .card[data-w="2"]{grid-column:span 6}
+    .card[data-h="2"]{aspect-ratio:2 / 1}
+    .card:not([data-h]){aspect-ratio:1 / 1}
+
+    .card img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.05) contrast(1.02)}
+
+    .card::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgb(0 0 0 / 35%), rgb(0 0 0 / 0)); opacity:.0; transition:.25s}
+    .card:hover::after{opacity:.9}
+
+    .card .meta{position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:8px; opacity:0; transform:translateY(6px); transition:.25s;}
+    .card:hover .meta{opacity:1; transform:translateY(0)}
+    .pill{padding:6px 10px; border-radius:999px; background:rgb(255 255 255 / 10%); font-weight:600; font-size:.85rem; backdrop-filter:blur(8px); border:1px solid rgb(255 255 255 / 18%)}
+    .zoom{position:absolute; right:12px; top:12px; width:38px; height:38px; display:grid; place-items:center; border-radius:11px; background:rgb(0 0 0 / 35%); border:1px solid rgb(255 255 255 / 15%); box-shadow:var(--ring); opacity:0; transform:translateY(-6px); transition:.25s}
+    .card:hover .zoom{opacity:1; transform:translateY(0)}
+    .zoom svg{width:18px; height:18px; fill:#fff}
+
+    /* Footer */
+    footer{width:var(--container); margin:60px auto 40px; color:var(--muted); font-size:.95rem; padding:0 8px}
+    .foot{display:flex; gap:14px; align-items:center; justify-content:space-between; border-top:1px dashed rgb(255 255 255 / 12%); padding-top:16px}
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; z-index:60; display:none; background:rgb(0 0 0 / 85%);} 
+    .lightbox.open{display:grid; place-items:center}
+    .lightbox img{max-width:92vw; max-height:84vh; border-radius:16px; box-shadow:0 40px 80px rgb(0 0 0 / 60%)}
+    .lightbox .close, .lightbox .prev, .lightbox .next{
+      position:fixed; top:50%; transform:translateY(-50%); color:#fff; border:none; background:rgb(255 255 255 / 12%); width:46px; height:46px; border-radius:11px; display:grid; place-items:center; cursor:pointer; box-shadow:var(--shadow); backdrop-filter:blur(6px);
+    }
+    .lightbox .close{top:24px; right:24px; transform:none}
+    .lightbox .prev{left:24px}
+    .lightbox .next{right:24px}
+    .lightbox svg{width:20px; height:20px; fill:#fff}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr; gap:18px}
+      .grid{grid-template-columns:repeat(8, 1fr)}
+      .card{grid-column:span 4}
+      .card[data-w="2"]{grid-column:span 8}
+    }
+    @media (max-width: 640px){
+      .menu{display:none}
+      .grid{grid-template-columns:repeat(6, 1fr)}
+      .card{grid-column:span 6}
+      .hero{margin-top:22px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#" aria-label="Inicio Rico’s">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span class="brand-name">Rico’s</span>
+      </a>
+      <div class="spacer"></div>
+      <div class="menu" role="menubar">
+        <a role="menuitem" href="#galeria">Galería</a>
+        <a role="menuitem" href="#menu">Carta</a>
+        <a role="menuitem" href="#contacto">Nosotros</a>
+        <a class="cta"
+   href="https://wa.me/51969356686?text=Hola%20quiero%20hacer%20una%20reserva%20en%20Rico’s"
+   target="_blank" rel="noopener">
+   📞 Reservas
+</a>
+
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="hero-badge">Un poco de Rico’s · Galería</span>
+      <h1 class="hero-title">Sabores que se ven tan bien como saben</h1>
+      <p class="hero-sub">Colección curada de nuestros platos estrella y favoritos de temporada. Toca cualquier foto para verla en detalle.</p>
+    </div>
+    <div class="hero-img" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1600&auto=format&fit=crop" alt="Hamburguesa artesanal con papas rusticas" loading="eager"/>
+    </div>
+  </section>
+
+  <main id="galeria" class="section" aria-label="Galería de platos">
+    <h2>Un poco de Rico’s</h2>
+
+    <div class="grid" id="grid">
+      <!-- Cada .card acepta data-w="2" para ancho doble y data-h="2" para alto doble  -->
+      
+      <figure class="card" data-w="2">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1400&auto=format&fit=crop" alt="Sándwich club con papas fritas" loading="lazy">
+        <figcaption class="meta"><span class="pill">Sándwich Club</span><span class="pill">Clásico</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </button>
+      </figure>
+
+      <figure class="card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1400&auto=format&fit=crop" alt="Hamburguesa gourmet con cheddar" loading="lazy">
+        <figcaption class="meta"><span class="pill">Burger</span><span class="pill">Gourmet</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </button>
+      </figure>
+
+      <figure class="card">
+        <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=1400&auto=format&fit=crop" alt="Pasta al horno gratinada" loading="lazy">
+        <figcaption class="meta"><span class="pill">Pasta</span><span class="pill">Gratinada</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/></svg>
+        </button>
+      </figure>
+
+      <figure class="card" data-w="2">
+        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1600&auto=format&fit=crop" alt="Desayuno continental con waffles" loading="lazy">
+        <figcaption class="meta"><span class="pill">Desayuno</span><span class="pill">Waffles</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </button>
+      </figure>
+
+      <figure class="card">
+        <img src="https://images.unsplash.com/photo-1604908554049-1d4388cb9321?q=80&w=1400&auto=format&fit=crop" alt="Pollo crocante con papas" loading="lazy">
+        <figcaption class="meta"><span class="pill">Pollo</span><span class="pill">Crocante</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </button>
+      </figure>
+
+      <figure class="card">
+        <img src="https://images.unsplash.com/photo-1582650931511-539898e57c88?q=80&w=1400&auto=format&fit=crop" alt="Postre de vainilla con cereza" loading="lazy">
+        <figcaption class="meta"><span class="pill">Postre</span><span class="pill">Clásico</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </button>
+      </figure>
+
+      <figure class="card" data-w="2">
+        <img src="https://images.unsplash.com/photo-1560717845-968823efbee1?q=80&w=1600&auto=format&fit=crop" alt="Parrilla de cerdo glaseado" loading="lazy">
+        <figcaption class="meta"><span class="pill">Parrilla</span><span class="pill">BBQ</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </button>
+      </figure>
+
+      <figure class="card">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1400&auto=format&fit=crop" alt="Ensalada fresca gourmet" loading="lazy">
+        <figcaption class="meta"><span class="pill">Ensalada</span><span class="pill">Fresca</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </button>
+      </figure>
+
+      <figure class="card">
+        <img src="https://images.unsplash.com/photo-1555982103-cdf4a2c357de?q=80&w=1400&auto=format&fit=crop" alt="Café latte artístico" loading="lazy">
+        <figcaption class="meta"><span class="pill">Café</span><span class="pill">Latte</span></figcaption>
+        <button class="zoom" aria-label="Ampliar imagen" data-zoom>
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </button>
+      </figure>
+
+    </div>
+  </main>
+
+  <footer id="contacto">
+    <div class="foot">
+      <p>© <span id="year"></span> Rico’s. Todos los derechos reservados.</p>
+      <p>Av. Gourmet 123 · Tarapoto · <a href="tel:+51999999999" class="cta" style="padding:8px 12px; font-size:.9rem;">Reservar</a></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox minimalista y accesible -->
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Visor de imágenes">
+    <button class="close" aria-label="Cerrar" id="btnClose">
+      <svg viewBox="0 0 24 24"><path d="M18.3 5.71L12 12.01 5.7 5.7 4.29 7.11 10.59 13.4 4.29 19.7 5.7 21.11 12 14.82 18.29 21.1 19.7 19.69 13.41 13.4 19.71 7.1z"/></svg>
+    </button>
+    <button class="prev" aria-label="Anterior" id="btnPrev">
+      <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+    <img id="lightboxImg" alt="Imagen ampliada" />
+    <button class="next" aria-label="Siguiente" id="btnNext">
+      <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+    </button>
+  </div>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Lightbox
+    const cards = Array.from(document.querySelectorAll('.card img'));
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnClose = document.getElementById('btnClose');
+    let index = 0;
+
+    function openAt(i){ index = i; img.src = cards[i].src; lb.classList.add('open'); document.body.style.overflow='hidden'; }
+    function close(){ lb.classList.remove('open'); document.body.style.overflow='auto'; }
+    function prev(){ index = (index - 1 + cards.length) % cards.length; img.src = cards[index].src; }
+    function next(){ index = (index + 1) % cards.length; img.src = cards[index].src; }
+
+    document.querySelectorAll('[data-zoom]').forEach((btn, i)=>{
+      btn.addEventListener('click', ()=> openAt(i));
+      btn.previousElementSibling.addEventListener('click', ()=> openAt(i));
+    });
+
+    btnClose.addEventListener('click', close);
+    btnPrev.addEventListener('click', prev);
+    btnNext.addEventListener('click', next);
+
+    window.addEventListener('keydown', (e)=>{
+      if(!lb.classList.contains('open')) return;
+      if(e.key==='Escape') close();
+      if(e.key==='ArrowLeft') prev();
+      if(e.key==='ArrowRight') next();
+    });
+
+    // Intersección para animar aparición (suave y performante)
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.animate([{transform:'translateY(12px)', opacity:0},{transform:'translateY(0)', opacity:1}],{duration:420, easing:'cubic-bezier(.2,.8,.2,1)'}); observer.unobserve(e.target);} 
+      })
+    }, {threshold: .2});
+    document.querySelectorAll('.card').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
