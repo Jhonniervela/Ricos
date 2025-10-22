@@ -257,23 +257,15 @@
     </div>
   </footer>
 
-  <!-- Lightbox accesible con focus trap -->
-  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Visor de imágenes" aria-hidden="true">
-    <button class="close" aria-label="Cerrar" id="btnClose" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.71L12 12.01 5.7 5.7 4.29 7.11 10.59 13.4 4.29 19.7 5.7 21.11 12 14.82 18.29 21.1 19.7 19.69 13.41 13.4 19.71 7.1z"/></svg>
-    </button>
-    <button class="prev" aria-label="Anterior" id="btnPrev" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-    </button>
-    <img id="lightboxImg" alt="Imagen ampliada" />
-    <button class="next" aria-label="Siguiente" id="btnNext" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
-    </button>
-  </div>
-
+  <!-- Lightbox accesible + Tracking GA4 -->
   <script>
     // Año dinámico
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== GA4 helper =====
+    function track(eventName, params){
+      if(typeof gtag === 'function'){ gtag('event', eventName, params || {}); }
+    }
 
     // Selecciones base
     const cards = Array.from(document.querySelectorAll('.card img'));
@@ -284,15 +276,38 @@
     const btnClose = document.getElementById('btnClose');
     let index = 0;
 
-    // Abrir / cerrar
+    // CTA tracking (WhatsApp / Tel)
+    const waBtn = document.querySelector('a[href^="https://wa.me/"]');
+    if(waBtn){
+      waBtn.addEventListener('click', ()=>{
+        track('click_whatsapp_reserva', {
+          link_text: 'Reservas',
+          phone: '51969356686',
+          location: 'header'
+        });
+      });
+    }
+    const telBtn = document.querySelector('a[href^="tel:"]');
+    if(telBtn){
+      telBtn.addEventListener('click', ()=>{
+        track('click_phone_call', {
+          link_text: 'Reservar',
+          phone: '51969356686',
+          location: 'footer'
+        });
+      });
+    }
+
+    // Abrir / cerrar lightbox con focus trap y tracking
     function openAt(i){
-      index = i; 
-      img.src = cards[i].src; 
+      index = i;
+      img.src = cards[i].src;
       lb.classList.add('open');
       lb.removeAttribute('aria-hidden');
       const lastActive = document.activeElement;
       lb.dataset.lastActive = lastActive && lastActive !== document.body ? lastActive.className || 'focusable' : '';
       document.body.style.overflow='hidden';
+
       // Focus trap
       const focusables = [btnClose, btnPrev, btnNext];
       let pos = 0; focusables[pos].focus();
@@ -303,8 +318,15 @@
           focusables[pos].focus();
         }
       }
-      lb.addEventListener('keydown', trap);
-      lb.dataset.trap = '1';
+      lb.addEventListener('keydown', trap, { once: true });
+
+      // GA4: apertura
+      const el = cards[i];
+      track('lightbox_open', {
+        index: i,
+        image_src: el.currentSrc || el.src,
+        alt: el.alt || '(sin alt)'
+      });
     }
     function close(){
       lb.classList.remove('open');
@@ -313,11 +335,22 @@
       // restaurar foco si es posible
       const last = lb.dataset.lastActive;
       if(last){
-        try{ document.querySelector('.' + last).focus(); }catch(_){/* noop */}
+        try{ document.querySelector('.' + last).focus(); }catch(_){}
       }
+      track('lightbox_close');
     }
-    function prev(){ index = (index - 1 + cards.length) % cards.length; img.src = cards[index].src; }
-    function next(){ index = (index + 1) % cards.length; img.src = cards[index].src; }
+    function prev(){
+      index = (index - 1 + cards.length) % cards.length;
+      img.src = cards[index].src;
+      const el = cards[index];
+      track('lightbox_prev', { index, image_src: el.currentSrc || el.src });
+    }
+    function next(){
+      index = (index + 1) % cards.length;
+      img.src = cards[index].src;
+      const el = cards[index];
+      track('lightbox_next', { index, image_src: el.currentSrc || el.src });
+    }
 
     // Delegación: botón y la imagen abren el lightbox
     document.querySelectorAll('[data-zoom]').forEach((btn, i)=>{
@@ -325,11 +358,7 @@
       btn.previousElementSibling.addEventListener('click', ()=> openAt(i));
     });
 
-    // Controles
-    btnClose.addEventListener('click', close);
-    btnPrev.addEventListener('click', prev);
-    btnNext.addEventListener('click', next);
-
+    // Interacciones del teclado y botones
     window.addEventListener('keydown', (e)=>{
       if(!lb.classList.contains('open')) return;
       if(e.key==='Escape') close();
@@ -359,5 +388,19 @@
       el.addEventListener('error', ()=>{ el.style.filter='grayscale(1)'; el.alt = (el.alt || 'Imagen') + ' (no cargó)'; });
     });
   </script>
+
+  <!-- Lightbox markup (se mantiene fuera del flujo por z-index) -->
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Visor de imágenes" aria-hidden="true">
+    <button class="close" aria-label="Cerrar" id="btnClose" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.71L12 12.01 5.7 5.7 4.29 7.11 10.59 13.4 4.29 19.7 5.7 21.11 12 14.82 18.29 21.1 19.7 19.69 13.41 13.4 19.71 7.1z"/></svg>
+    </button>
+    <button class="prev" aria-label="Anterior" id="btnPrev" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+    <img id="lightboxImg" alt="Imagen ampliada" />
+    <button class="next" aria-label="Siguiente" id="btnNext" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+    </button>
+  </div>
 </body>
 </html>
