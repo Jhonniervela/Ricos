@@ -1,0 +1,64 @@
+/* --- NUEVAS SECCIONES --- */
+.about-content, .jobs-content, .contact-content {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  margin-top: 20px;
+}
+
+.about-img, .jobs-img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  object-fit: cover;
+}
+
+.about ul, .jobs ul {
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgb(255 255 255 / 8%);
+}
+
+.contact-form label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-family: inherit;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgb(255 255 255 / 40%);
+}
+
+.contact-info {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  box-shadow: var(--shadow);
+  border: 1px solid rgb(255 255 255 / 8%);
+}
+
+.contact-info p {
+  margin: 8px 0;
+}

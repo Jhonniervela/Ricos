@@ -11,7 +11,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8DFF8771F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){dataLayer.push(arguments);} 
     gtag('js', new Date());
     gtag('config', 'G-N8DFF8771F');
   </script>
@@ -40,12 +40,12 @@
 
   <style>
     :root{
-      --bg:#0b0b0c; /* profundo para resaltar fotos */
+      --bg:#0b0b0c;
       --card:#121214;
       --muted:#a2a2aa;
       --text:#e9eaee;
-      --brand:#ef4444; /* rojo gourmet */
-      --brand-2:#f59e0b; /* acento dorado */
+      --brand:#ef4444;
+      --brand-2:#f59e0b;
       --radius:18px;
       --shadow:0 10px 30px rgb(0 0 0 / 35%);
       --ring:0 0 0 2px rgb(239 68 68 / 30%);
@@ -75,27 +75,51 @@
     .hero-img{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
     .hero-img img{display:block; width:100%; height:100%; object-fit:cover}
 
-    /* Gallery */
+    /* Sections */
     .section{width:var(--container); margin:8px auto 64px; padding:0 8px}
     .section h2{font-size:1.15rem; color:var(--muted); font-weight:600; margin:0 0 14px; letter-spacing:.4px}
 
+    /* Gallery */
     .grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:14px}
     .card{grid-column:span 4; background:var(--card); border-radius:var(--radius); overflow:hidden; position:relative; box-shadow:var(--shadow); outline:1px solid rgb(255 255 255 / 6%);} 
     .card[data-w="2"]{grid-column:span 6}
     .card[data-h="2"]{aspect-ratio:2 / 1}
     .card:not([data-h]){aspect-ratio:1 / 1}
-
     .card img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.05) contrast(1.02)}
-
-    .card::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgb(0 0 0 / 35%), rgb(0 0 0 / 0)); opacity:.0; transition:.25s}
+    .card::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgb(0 0 0 / 35%), rgb(0 0 0 / 0)); opacity:.0; transition:.25s; pointer-events:none;}
     .card:hover::after{opacity:.9}
-
     .card .meta{position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:8px; opacity:0; transform:translateY(6px); transition:.25s;}
     .card:hover .meta{opacity:1; transform:translateY(0)}
     .pill{padding:6px 10px; border-radius:999px; background:rgb(255 255 255 / 10%); font-weight:600; font-size:.85rem; backdrop-filter:blur(8px); border:1px solid rgb(255 255 255 / 18%)}
     .zoom{position:absolute; right:12px; top:12px; width:38px; height:38px; display:grid; place-items:center; border-radius:11px; background:rgb(0 0 0 / 35%); border:1px solid rgb(255 255 255 / 15%); box-shadow:var(--ring); opacity:0; transform:translateY(-6px); transition:.25s}
     .card:hover .zoom{opacity:1; transform:translateY(0)}
     .zoom svg{width:18px; height:18px; fill:#fff}
+
+    /* Botón Agregar en galería + chip contador */
+    .add-btn{position:absolute; bottom:12px; right:12px; z-index:2; padding:10px 12px; border-radius:12px; border:0; background:linear-gradient(to right, var(--brand), var(--brand-2)); color:#fff; font-weight:800; cursor:pointer; box-shadow:var(--shadow)}
+    .chip-count{position:absolute; top:12px; left:12px; z-index:2}
+
+    /* Nosotros */
+    .about{display:grid; grid-template-columns:1.1fr .9fr; gap:20px; align-items:start; background:linear-gradient( to bottom right, rgb(255 255 255 / 3%), rgb(255 255 255 / 0%)); padding:18px; border-radius:var(--radius); outline:1px solid rgb(255 255 255 / 6%); box-shadow:var(--shadow)}
+    .about h3{margin:6px 0 8px; font-size:1.4rem; font-family:"Playfair Display", serif}
+    .about p{color:var(--text); opacity:.92}
+    .about ul{margin:8px 0 0; padding-left:18px}
+    .about li{margin:6px 0}
+    .about-photos{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .about-photos img{border-radius:14px; width:100%; height:220px; object-fit:cover; outline:1px solid rgb(255 255 255 / 10%)}
+    .about .badge{display:inline-block; background:rgb(255 255 255 / 10%); border:1px solid rgb(255 255 255 / 18%); padding:6px 10px; border-radius:999px; font-weight:600}
+
+    /* Contacto */
+    .contact{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .contact .card{grid-column:auto}
+    .form{display:grid; gap:10px}
+    .field{display:grid; gap:6px}
+    .field label{color:var(--muted); font-weight:600; font-size:.95rem}
+    .field input, .field select, .field textarea{padding:12px 12px; border-radius:12px; border:1px solid rgb(255 255 255 / 12%); background:#0f1012; color:var(--text)}
+    .field input::placeholder, .field textarea::placeholder{color:#7b7b84}
+    .hint{font-size:.85rem; color:var(--muted)}
+    .btn{padding:12px 14px; border-radius:12px; border:0; background:linear-gradient( to right, var(--brand), var(--brand-2)); color:#fff; font-weight:700; cursor:pointer; box-shadow:var(--shadow)}
+    .toast{position:fixed; bottom:16px; right:16px; background:#111216; color:#fff; padding:12px 14px; border-radius:12px; border:1px solid rgb(255 255 255 / 12%); display:none; z-index:70}
 
     /* Footer */
     footer{width:var(--container); margin:60px auto 40px; color:var(--muted); font-size:.95rem; padding:0 8px}
@@ -113,6 +137,21 @@
     .lightbox .next{right:24px}
     .lightbox svg{width:20px; height:20px; fill:#fff}
 
+    /* === Carrito === */
+    .cart-fab{position:fixed; right:16px; bottom:16px; z-index:90; display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; background:linear-gradient(to right, var(--brand), var(--brand-2)); color:#fff; font-weight:800; box-shadow:var(--shadow); border:none; cursor:pointer}
+    .cart-fab .count{background:#111; padding:2px 8px; border-radius:999px; font-weight:700}
+    .cart-drawer{position:fixed; top:0; right:-420px; width:380px; max-width:92vw; height:100%; z-index:95; background:#0f1012; border-left:1px solid rgb(255 255 255 / 10%); box-shadow: -20px 0 50px rgb(0 0 0 / 40%); transition:.25s}
+    .cart-drawer.open{right:0}
+    .cart-hd{display:flex; align-items:center; justify-content:space-between; padding:14px; border-bottom:1px solid rgb(255 255 255 / 10%)}
+    .cart-body{padding:12px; display:grid; gap:10px; max-height:calc(100% - 160px); overflow:auto}
+    .cart-item{display:grid; grid-template-columns:56px 1fr auto; gap:10px; align-items:center; background:#121214; padding:8px; border-radius:12px; border:1px solid rgb(255 255 255 / 10%)}
+    .cart-item img{width:56px; height:56px; object-fit:cover; border-radius:10px}
+    .qty{display:inline-flex; align-items:center; gap:8px; background:#0f1012; border:1px solid rgb(255 255 255 / 12%); border-radius:999px; padding:4px 8px}
+    .qty button{border:none; background:#1a1b1f; color:#fff; width:22px; height:22px; border-radius:6px; cursor:pointer}
+    .cart-ft{position:absolute; bottom:0; left:0; right:0; padding:12px; border-top:1px solid rgb(255 255 255 / 10%); background:#0f1012; display:grid; gap:8px}
+    .mini{font-size:.9rem; color:var(--muted)}
+    .btn-ghost{background:transparent; border:1px solid rgb(255 255 255 / 18%); color:#fff; border-radius:12px; padding:10px; cursor:pointer}
+
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce){
       *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important}
@@ -124,6 +163,8 @@
       .grid{grid-template-columns:repeat(8, 1fr)}
       .card{grid-column:span 4}
       .card[data-w="2"]{grid-column:span 8}
+      .about{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
     }
     @media (max-width: 640px){
       .menu{display:none}
@@ -144,7 +185,8 @@
       <div class="menu" role="menubar">
         <a role="menuitem" href="#galeria">Galería</a>
         <a role="menuitem" href="#menu">Carta</a>
-        <a role="menuitem" href="#contacto">Nosotros</a>
+        <a role="menuitem" href="#nosotros">Nosotros</a>
+        <a role="menuitem" href="#contacto">Contacto</a>
         <a class="cta" href="https://wa.me/51969356686?text=Hola%20quiero%20hacer%20una%20reserva%20en%20Rico%E2%80%99s" target="_blank" rel="noopener" aria-label="Abrir WhatsApp para reservar">📞 Reservas</a>
       </div>
     </nav>
@@ -169,13 +211,11 @@
     </div>
   </section>
 
+  <!-- GALERÍA -->
   <main id="galeria" class="section" aria-label="Galería de platos">
     <h2>Un poco de Rico’s</h2>
-
     <div class="grid" id="grid">
-      <!-- Cada .card acepta data-w="2" para ancho doble y data-h="2" para alto doble  -->
-
-      <figure class="card" data-w="2">
+      <figure class="card" data-w="2" data-pid="club">
         <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1400&auto=format&fit=crop" alt="Sándwich club con papas fritas" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Sándwich Club</span><span class="pill">Clásico</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
@@ -183,7 +223,7 @@
         </button>
       </figure>
 
-      <figure class="card">
+      <figure class="card" data-pid="burger">
         <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1400&auto=format&fit=crop" alt="Hamburguesa gourmet con cheddar" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Burger</span><span class="pill">Gourmet</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
@@ -191,7 +231,7 @@
         </button>
       </figure>
 
-      <figure class="card">
+      <figure class="card" data-pid="pasta">
         <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=1400&auto=format&fit=crop" alt="Pasta al horno gratinada" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Pasta</span><span class="pill">Gratinada</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
@@ -199,7 +239,7 @@
         </button>
       </figure>
 
-      <figure class="card" data-w="2">
+      <figure class="card" data-w="2" data-pid="waffles">
         <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1600&auto=format&fit=crop" alt="Desayuno continental con waffles" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Desayuno</span><span class="pill">Waffles</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
@@ -207,7 +247,7 @@
         </button>
       </figure>
 
-      <figure class="card">
+      <figure class="card" data-pid="pollo">
         <img src="https://images.unsplash.com/photo-1604908554049-1d4388cb9321?q=80&w=1400&auto=format&fit=crop" alt="Pollo crocante con papas" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Pollo</span><span class="pill">Crocante</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
@@ -215,7 +255,7 @@
         </button>
       </figure>
 
-      <figure class="card">
+      <figure class="card" data-pid="postre">
         <img src="https://images.unsplash.com/photo-1582650931511-539898e57c88?q=80&w=1400&auto=format&fit=crop" alt="Postre de vainilla con cereza" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Postre</span><span class="pill">Clásico</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
@@ -223,7 +263,7 @@
         </button>
       </figure>
 
-      <figure class="card" data-w="2">
+      <figure class="card" data-w="2" data-pid="bbq">
         <img src="https://images.unsplash.com/photo-1560717845-968823efbee1?q=80&w=1600&auto=format&fit=crop" alt="Parrilla de cerdo glaseado" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Parrilla</span><span class="pill">BBQ</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
@@ -231,7 +271,7 @@
         </button>
       </figure>
 
-      <figure class="card">
+      <figure class="card" data-pid="ensalada">
         <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1400&auto=format&fit=crop" alt="Ensalada fresca gourmet" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Ensalada</span><span class="pill">Fresca</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
@@ -239,157 +279,126 @@
         </button>
       </figure>
 
-      <figure class="card">
+      <figure class="card" data-pid="cafe">
         <img src="https://images.unsplash.com/photo-1555982103-cdf4a2c357de?q=80&w=1400&auto=format&fit=crop" alt="Café latte artístico" loading="lazy" decoding="async">
         <figcaption class="meta"><span class="pill">Café</span><span class="pill">Latte</span></figcaption>
         <button class="zoom" aria-label="Ampliar imagen" data-zoom type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"/></svg>
         </button>
       </figure>
-
     </div>
   </main>
 
-  <footer id="contacto">
+  <!-- CARTA / MENÚ -->
+  <section id="menu" class="section" aria-label="Carta de productos">
+    <h2>Carta</h2>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="section" aria-label="Sobre nosotros">
+    <h2>Nosotros</h2>
+    <div class="about">
+      <div>
+        <span class="badge">Desde 2016 en Tarapoto</span>
+        <h3>Cocina honesta, ingredientes de la selva y toque casero</h3>
+        <p>
+          En Rico’s creemos que un buen plato comienza en el origen. Trabajamos con
+          proveedores locales de San Martín, priorizando productos frescos y de
+          temporada. Nuestra cocina combina técnicas modernas con recetas de casa para
+          lograr sabores memorables que se ven tan bien como saben.
+        </p>
+        <ul>
+          <li>✔️ <strong>Frescura:</strong> compras diarias y mise en place preciso.</li>
+          <li>✔️ <strong>Higiene:</strong> BPM y limpieza por turnos.</li>
+          <li>✔️ <strong>Servicio:</strong> atención cálida y rápida.</li>
+        </ul>
+        <p class="hint" style="margin-top:10px">Horario: <strong>Lun–Dom</strong> · 12:00–23:00 · Av. Gourmet 123, Tarapoto.</p>
+      </div>
+      <div class="about-photos">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Equipo de cocina preparando platos" />
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1541542684-4a49202e593f?q=80&w=1200&auto=format&fit=crop" alt="Interior del local con clientes" />
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1559628233-9b090fed2d65?q=80&w=1200&auto=format&fit=crop" alt="Ingredientes frescos locales" />
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?q=80&w=1200&auto=format&fit=crop" alt="Plato emplatado con detalle gourmet" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO + REGISTRO -->
+  <section id="contacto" class="section" aria-label="Contacto y registro">
+    <h2>Contacto & Registro</h2>
+    <div class="contact">
+      <div class="card" style="padding:14px">
+        <h3 style="margin:6px 0 10px; font-family:'Playfair Display', serif">Encuéntranos</h3>
+        <p class="hint">Av. Gourmet 123 · Tarapoto · <a href="tel:+51969356686" class="cta" style="padding:6px 10px; font-size:.9rem;">Llámanos</a></p>
+        <div style="border-radius:14px; overflow:hidden; outline:1px solid rgb(255 255 255 / 10%);">
+          <iframe title="Mapa Rico’s" src="https://www.google.com/maps?q=Tarapoto&output=embed" width="100%" height="260" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="hint" style="margin-top:10px">WhatsApp directo: <a href="https://wa.me/51969356686?text=Hola%20Rico%E2%80%99s,%20quisiera%20reservar" target="_blank" rel="noopener">+51 969 356 686</a></p>
+      </div>
+
+      <div class="card" style="padding:14px">
+        <h3 style="margin:6px 0 10px; font-family:'Playfair Display', serif">Reserva rápida / Regístrate</h3>
+        <form id="contactForm" class="form" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+          </div>
+          <div class="field">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="tel" placeholder="Ej. 969 356 686" required>
+          </div>
+          <div class="field">
+            <label for="email">Correo (opcional)</label>
+            <input id="email" name="email" type="email" inputmode="email" placeholder="tucorreo@ejemplo.com">
+          </div>
+          <div class="field">
+            <label for="interes">Me interesa</label>
+            <select id="interes" name="interes">
+              <option>Reserva</option>
+              <option>Cumpleaños / Evento</option>
+              <option>Promociones</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Fecha, hora, # de personas…"></textarea>
+          </div>
+          <div class="field" style="align-items:start; grid-template-columns:auto 1fr; display:grid; gap:10px;">
+            <input id="acepto" type="checkbox" required aria-describedby="pol">
+            <label for="acepto" id="pol" class="hint">Acepto ser contactado por WhatsApp/correo.</label>
+          </div>
+          <button class="btn" type="submit">Enviar</button>
+          <p id="formHint" class="hint" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
     <div class="foot">
       <p>© <span id="year"></span> Rico’s. Todos los derechos reservados.</p>
       <p>Av. Gourmet 123 · Tarapoto · <a href="tel:+51969356686" class="cta" style="padding:8px 12px; font-size:.9rem;">Reservar</a></p>
     </div>
   </footer>
 
-  <!-- Lightbox accesible + Tracking GA4 -->
-  <script>
-    // Año dinámico
-    document.getElementById('year').textContent = new Date().getFullYear();
+  <!-- Botón flotante carrito -->
+  <button class="cart-fab" id="cartFab" aria-label="Abrir carrito" type="button">🛒 Carrito <span class="count" id="cartCount">0</span></button>
+  <!-- Drawer Carrito -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito" aria-hidden="true">
+    <div class="cart-hd">
+      <strong>Tu pedido</strong>
+      <button class="btn-ghost" id="cartClose" type="button">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-ft">
+      <div class="mini">Subtotal: <span class="price" id="cartSubtotal">S/ 0.00</span></div>
+      <button class="btn" id="btnCheckout" type="button">Finalizar por WhatsApp</button>
+      <button class="btn-ghost" id="btnClear" type="button">Vaciar carrito</button>
+    </div>
+  </aside>
 
-    // ===== GA4 helper =====
-    function track(eventName, params){
-      if(typeof gtag === 'function'){ gtag('event', eventName, params || {}); }
-    }
-
-    // Selecciones base
-    const cards = Array.from(document.querySelectorAll('.card img'));
-    const lb = document.getElementById('lightbox');
-    const img = document.getElementById('lightboxImg');
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
-    const btnClose = document.getElementById('btnClose');
-    let index = 0;
-
-    // CTA tracking (WhatsApp / Tel)
-    const waBtn = document.querySelector('a[href^="https://wa.me/"]');
-    if(waBtn){
-      waBtn.addEventListener('click', ()=>{
-        track('click_whatsapp_reserva', {
-          link_text: 'Reservas',
-          phone: '51969356686',
-          location: 'header'
-        });
-      });
-    }
-    const telBtn = document.querySelector('a[href^="tel:"]');
-    if(telBtn){
-      telBtn.addEventListener('click', ()=>{
-        track('click_phone_call', {
-          link_text: 'Reservar',
-          phone: '51969356686',
-          location: 'footer'
-        });
-      });
-    }
-
-    // Abrir / cerrar lightbox con focus trap y tracking
-    function openAt(i){
-      index = i;
-      img.src = cards[i].src;
-      lb.classList.add('open');
-      lb.removeAttribute('aria-hidden');
-      const lastActive = document.activeElement;
-      lb.dataset.lastActive = lastActive && lastActive !== document.body ? lastActive.className || 'focusable' : '';
-      document.body.style.overflow='hidden';
-
-      // Focus trap
-      const focusables = [btnClose, btnPrev, btnNext];
-      let pos = 0; focusables[pos].focus();
-      function trap(e){
-        if(e.key === 'Tab'){
-          e.preventDefault();
-          pos = e.shiftKey ? (pos - 1 + focusables.length) % focusables.length : (pos + 1) % focusables.length;
-          focusables[pos].focus();
-        }
-      }
-      lb.addEventListener('keydown', trap, { once: true });
-
-      // GA4: apertura
-      const el = cards[i];
-      track('lightbox_open', {
-        index: i,
-        image_src: el.currentSrc || el.src,
-        alt: el.alt || '(sin alt)'
-      });
-    }
-    function close(){
-      lb.classList.remove('open');
-      lb.setAttribute('aria-hidden','true');
-      document.body.style.overflow='auto';
-      // restaurar foco si es posible
-      const last = lb.dataset.lastActive;
-      if(last){
-        try{ document.querySelector('.' + last).focus(); }catch(_){}
-      }
-      track('lightbox_close');
-    }
-    function prev(){
-      index = (index - 1 + cards.length) % cards.length;
-      img.src = cards[index].src;
-      const el = cards[index];
-      track('lightbox_prev', { index, image_src: el.currentSrc || el.src });
-    }
-    function next(){
-      index = (index + 1) % cards.length;
-      img.src = cards[index].src;
-      const el = cards[index];
-      track('lightbox_next', { index, image_src: el.currentSrc || el.src });
-    }
-
-    // Delegación: botón y la imagen abren el lightbox
-    document.querySelectorAll('[data-zoom]').forEach((btn, i)=>{
-      btn.addEventListener('click', ()=> openAt(i));
-      btn.previousElementSibling.addEventListener('click', ()=> openAt(i));
-    });
-
-    // Interacciones del teclado y botones
-    window.addEventListener('keydown', (e)=>{
-      if(!lb.classList.contains('open')) return;
-      if(e.key==='Escape') close();
-      if(e.key==='ArrowLeft') prev();
-      if(e.key==='ArrowRight') next();
-    });
-
-    // Intersección para animar aparición (respetando reduced-motion)
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!prefersReduced){
-      const observer = new IntersectionObserver((entries, obs)=>{
-        entries.forEach(e=>{
-          if(e.isIntersecting){ 
-            e.target.animate([
-              {transform:'translateY(12px)', opacity:0},
-              {transform:'translateY(0)', opacity:1}
-            ],{duration:420, easing:'cubic-bezier(.2,.8,.2,1)'});
-            obs.unobserve(e.target);
-          }
-        })
-      }, {threshold: .2});
-      document.querySelectorAll('.card').forEach(el=>observer.observe(el));
-    }
-
-    // Prevención: si una imagen falla, colocar un placeholder sutil
-    cards.forEach(el=>{
-      el.addEventListener('error', ()=>{ el.style.filter='grayscale(1)'; el.alt = (el.alt || 'Imagen') + ' (no cargó)'; });
-    });
-  </script>
-
-  <!-- Lightbox markup (se mantiene fuera del flujo por z-index) -->
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Visor de imágenes" aria-hidden="true">
     <button class="close" aria-label="Cerrar" id="btnClose" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.71L12 12.01 5.7 5.7 4.29 7.11 10.59 13.4 4.29 19.7 5.7 21.11 12 14.82 18.29 21.1 19.7 19.69 13.41 13.4 19.71 7.1z"/></svg>
@@ -402,5 +411,273 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
     </button>
   </div>
+
+  <!-- ===== JS ÚNICO ===== -->
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== GA4 helper =====
+    function track(eventName, params){
+      if(typeof gtag === 'function'){ gtag('event', eventName, params || {}); }
+    }
+
+    // ====== CARRITO (definir ANTES de usar updateCountsUI/renderMenu) ======
+    const AUTO_OPEN_ON_ADD = true;
+    const CART_KEY = 'ricos_cart';
+
+    const cartFab = document.getElementById('cartFab');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartClose = document.getElementById('cartClose');
+    const cartBody = document.getElementById('cartBody');
+    const cartCount = document.getElementById('cartCount');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const btnCheckout = document.getElementById('btnCheckout');
+    const btnClear = document.getElementById('btnClear');
+
+    let CART = {};
+    try { CART = JSON.parse(localStorage.getItem(CART_KEY) || '{}'); } catch { CART = {}; }
+
+    function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(CART)); }
+    function cartItems(){ return Object.entries(CART).map(([id,qty])=>({ ...PRODUCTS.find(p=>p.id===id), qty })).filter(x=>x && x.id); }
+    function cartTotal(){ return cartItems().reduce((s,i)=> s + i.price*i.qty, 0); }
+    function updateBadge(){ const n = Object.values(CART).reduce((s,v)=>s+v,0); if(cartCount) cartCount.textContent = n; }
+
+    function renderCart(){
+      if(!cartBody) return;
+      const items = cartItems();
+      if(!items.length){ cartBody.innerHTML = '<p class="mini">Tu carrito está vacío.</p>'; }
+      else{
+        cartBody.innerHTML = items.map(i=>`
+          <div class="cart-item">
+            <img src="${i.img}" alt="${i.name}">
+            <div>
+              <div style="font-weight:700">${i.name}</div>
+              <div class="mini">S/ ${i.price.toFixed(2)}</div>
+              <div class="qty" style="margin-top:6px">
+                <button data-dec="${i.id}" type="button">-</button>
+                <span>${i.qty}</span>
+                <button data-inc="${i.id}" type="button">+</button>
+                <button class="btn-ghost" data-del="${i.id}" type="button" style="margin-left:6px">Eliminar</button>
+              </div>
+            </div>
+            <div class="price">S/ ${(i.price*i.qty).toFixed(2)}</div>
+          </div>`).join('');
+        cartBody.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));
+        cartBody.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));
+        cartBody.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>removeItem(b.dataset.del));
+      }
+      if(cartSubtotal) cartSubtotal.textContent = 'S/ ' + cartTotal().toFixed(2);
+      updateBadge();
+      updateCountsUI();
+    }
+
+    function openCart(){ cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); track('view_cart'); }
+    function closeCart(){ cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); }
+    function addToCart(id){
+      if(!PRODUCTS.find(p=>p.id===id)) { console.warn('Producto no existe:', id); return; }
+      CART[id] = (CART[id]||0) + 1;
+      saveCart();
+      renderCart();
+      showToast('Producto agregado 🛒');
+      if (AUTO_OPEN_ON_ADD) openCart();
+      track('add_to_cart', { item_id:id });
+    }
+    function changeQty(id, d){ CART[id] = Math.max(1, (CART[id]||1) + d); saveCart(); renderCart(); }
+    function removeItem(id){ delete CART[id]; saveCart(); renderCart(); track('remove_from_cart', { item_id:id }); }
+    function clearCart(){ CART = {}; saveCart(); renderCart(); }
+
+    cartFab.addEventListener('click', openCart);
+    cartClose.addEventListener('click', closeCart);
+    btnClear.addEventListener('click', clearCart);
+
+    btnCheckout.addEventListener('click', ()=>{
+      const items = cartItems();
+      if(!items.length){ showToast('Tu carrito está vacío'); return; }
+      track('checkout_initiated');
+      const resumen = items.map(i=>`• ${i.name} x${i.qty} (S/ ${(i.price*i.qty).toFixed(2)})`).join('%0A');
+      const total = 'S/ ' + cartTotal().toFixed(2);
+      const msg = `Hola Rico’s, quiero confirmar este pedido:%0A${resumen}%0ATotal: ${total}`;
+      window.open('https://wa.me/51969356686?text=' + msg, '_blank', 'noopener');
+    });
+
+    // ===== Lightbox (solo botón lupa) =====
+    const cardsImgs = Array.from(document.querySelectorAll('#grid .card img'));
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnClose = document.getElementById('btnClose');
+    let index = 0;
+
+    function openAt(i){
+      index = i;
+      img.src = cardsImgs[i].src;
+      lb.classList.add('open');
+      lb.removeAttribute('aria-hidden');
+      document.body.style.overflow='hidden';
+      track('lightbox_open', { index, image_src: cardsImgs[i].currentSrc || cardsImgs[i].src, alt: cardsImgs[i].alt || '(sin alt)' });
+    }
+    function closeLB(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow='auto'; track('lightbox_close'); }
+    function prev(){ index = (index - 1 + cardsImgs.length) % cardsImgs.length; img.src = cardsImgs[index].src; track('lightbox_prev', { index }); }
+    function next(){ index = (index + 1) % cardsImgs.length; img.src = cardsImgs[index].src; track('lightbox_next', { index }); }
+    document.querySelectorAll('[data-zoom]').forEach((btn, i)=> btn.addEventListener('click', ()=> openAt(i)));
+    window.addEventListener('keydown', (e)=>{ if(!lb.classList.contains('open')) return; if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') prev(); if(e.key==='ArrowRight') next(); });
+    btnClose.addEventListener('click', closeLB);
+    btnPrev.addEventListener('click', prev);
+    btnNext.addEventListener('click', next);
+
+    // Animación al entrar
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!prefersReduced){
+      const observer = new IntersectionObserver((entries, obs)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.animate([{transform:'translateY(12px)', opacity:0},{transform:'translateY(0)', opacity:1}],{duration:420, easing:'cubic-bezier(.2,.8,.2,1)'});
+            obs.unobserve(e.target);
+          }
+        })
+      }, {threshold:.2});
+      document.querySelectorAll('.card').forEach(el=>observer.observe(el));
+    }
+
+    // Placeholder cuando falle una imagen
+    cardsImgs.forEach(el=> el.addEventListener('error', ()=>{ el.style.filter='grayscale(1)'; el.alt = (el.alt || 'Imagen') + ' (no cargó)'; }));
+
+    // ===== MENÚ (render dinámico) =====
+    const PRODUCTS = [
+      {id:'burger',  name:'Burger Gourmet',    price:22.0, img:'https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=600&auto=format&fit=crop'},
+      {id:'club',    name:'Sándwich Club',     price:18.0, img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=600&auto=format&fit=crop'},
+      {id:'pasta',   name:'Pasta Gratinada',   price:24.0, img:'https://images.unsplash.com/photo-1505253758473-96b7015fcd40?q=80&w=600&auto=format&fit=crop'},
+      {id:'bbq',     name:'Parrilla BBQ',      price:35.0, img:'https://images.unsplash.com/photo-1560717845-968823efbee1?q=80&w=600&auto=format&fit=crop'},
+      {id:'pollo',   name:'Pollo Crocante',    price:20.0, img:'https://images.unsplash.com/photo-1604908554049-1d4388cb9321?q=80&w=600&auto=format&fit=crop'},
+      {id:'ensalada',name:'Ensalada Fresca',   price:16.0, img:'https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=600&auto=format&fit=crop'},
+      {id:'cafe',    name:'Café Latte',        price: 8.0, img:'https://images.unsplash.com/photo-1555982103-cdf4a2c357de?q=80&w=600&auto=format&fit=crop'},
+      {id:'postre',  name:'Postre Clásico',    price:12.0, img:'https://images.unsplash.com/photo-1582650931511-539898e57c88?q=80&w=600&auto=format&fit=crop'},
+      {id:'waffles', name:'Desayuno Waffles',  price:15.0, img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=600&auto=format&fit=crop'} <!-- nuevo -->
+    ];
+    const PEN = v => 'S/ ' + v.toFixed(2);
+    const menuGrid = document.getElementById('menuGrid');
+
+    function renderMenu(){
+      if(!menuGrid) return;
+      menuGrid.innerHTML = PRODUCTS.filter(Boolean).map(p=>`
+        <figure class="card" style="display:flex; flex-direction:column">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+          <figcaption class="meta" style="position:static; opacity:1; transform:none; padding:10px; display:flex; justify-content:space-between; align-items:center">
+            <span class="pill">${p.name}</span>
+            <span class="pill">${PEN(p.price)}</span>
+          </figcaption>
+          <div style="padding:0 12px 12px; display:flex; gap:10px">
+            <button class="btn" data-add="${p.id}" type="button">Agregar</button>
+          </div>
+        </figure>`).join('');
+      updateCountsUI();
+    }
+
+    // ===== Botones "Agregar" en GALERÍA (usa data-pid) =====
+    function wireGalleryAddButtons(){
+      document.querySelectorAll('#grid figure.card').forEach(fig=>{
+        const id = fig.dataset.pid;
+        if(!id) return;
+        if(!fig.querySelector('.add-btn')){
+          const btn = document.createElement('button');
+          btn.className = 'add-btn';
+          btn.type = 'button';
+          btn.textContent = 'Agregar';
+          btn.addEventListener('click', (ev)=>{ ev.stopPropagation(); addToCart(id); });
+          fig.appendChild(btn);
+        }
+        if(!fig.querySelector('.chip-count')){
+          const chip = document.createElement('span');
+          chip.className='chip-count pill';
+          fig.appendChild(chip);
+        }
+      });
+      updateCountsUI();
+    }
+
+    // ===== Delegación: click en MENÚ =====
+    menuGrid.addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-add]');
+      if(!btn) return;
+      addToCart(btn.dataset.add);
+    });
+
+    // ===== Delegación: click en GALERÍA (toda la tarjeta, excepto la lupa) =====
+    document.getElementById('grid').addEventListener('click', (e) => {
+      if (e.target.closest('[data-zoom]')) return; // no interferir con el lightbox
+      const fig = e.target.closest('figure.card');
+      if (!fig) return;
+      const id = fig.dataset.pid;
+      if (!id) { showToast('Este plato aún no está en la carta'); return; }
+      addToCart(id);
+      track('add_from_gallery', { item_id: id, source: 'gallery' });
+      fig.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.98)' }, { transform: 'scale(1)' }], { duration: 160, easing: 'ease-out' });
+    });
+
+    // ===== Contadores en botones/chips =====
+    function updateCountsUI(){
+      // Botones del menú
+      document.querySelectorAll('#menuGrid [data-add]').forEach(b=>{
+        const id = b.dataset.add;
+        const q = (CART[id] || 0);
+        b.textContent = q ? `Agregar (${q})` : 'Agregar';
+      });
+      // Chips en galería
+      document.querySelectorAll('#grid figure.card').forEach(fig=>{
+        const id = fig.dataset.pid;
+        if(!id) return;
+        let chip = fig.querySelector('.chip-count');
+        if(!chip){ chip = document.createElement('span'); chip.className='chip-count pill'; fig.appendChild(chip); }
+        const q = CART[id] || 0;
+        chip.textContent = q ? `x${q}` : '';
+        chip.style.display = q ? 'inline-block' : 'none';
+      });
+    }
+
+    // ====== FORMULARIO (registro simple sin backend) ======
+    const form = document.getElementById('contactForm');
+    const hint = document.getElementById('formHint');
+    function validatePhone(t){ return /\d{6,}/.test((t||'').replace(/\D/g,'')); }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      if(!data.nombre || !validatePhone(data.telefono) || !document.getElementById('acepto').checked){
+        hint.textContent = 'Revisa tu nombre, teléfono y acepta el permiso de contacto.';
+        hint.style.color = '#fca5a5';
+        track('lead_invalid');
+        return;
+      }
+      const registros = JSON.parse(localStorage.getItem('ricos_registros')||'[]');
+      registros.push({ ...data, fecha: new Date().toISOString() });
+      localStorage.setItem('ricos_registros', JSON.stringify(registros));
+
+      const resumen = `Hola Rico’s, soy ${data.nombre}. Interés: ${data.interes}. Tel: ${data.telefono}. ${data.mensaje?('Mensaje: '+data.mensaje):''}`.trim();
+      const url = 'https://wa.me/51969356686?text=' + encodeURIComponent(resumen);
+      window.open(url, '_blank', 'noopener');
+
+      form.reset();
+      hint.textContent = '¡Gracias! Te estamos contactando por WhatsApp.';
+      hint.style.color = '#86efac';
+      track('lead_submitted', { channel:'web', interes:data.interes });
+    });
+
+    // ===== Toast simple =====
+    function showToast(msg){
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      toast.style.display = 'block';
+      setTimeout(()=>{ toast.style.display='none'; document.body.removeChild(toast); }, 2000);
+    }
+
+    // === Inicialización final en orden correcto ===
+    renderMenu();           // 1) pinta la carta
+    wireGalleryAddButtons(); // 2) arma botones de galería
+    renderCart();           // 3) refleja carrito persistido
+  </script>
 </body>
 </html>
